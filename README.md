@@ -17,7 +17,6 @@ ADX 미디에이션 라이브러리 및 광고 네트워크 어댑터를 Swift P
 | `ADX-AppLovin` | AppLovin MAX | ADX : AppLovin 어댑터 |
 | `ADX-Fyber` | Digital Turbine Exchange | ADX : Fyber 어댑터 |
 | `ADX-GoogleAds` | Google Mobile Ads | ADX : Google AdMob / Ad Manager 어댑터 |
-|  `ADX-LiftOff`| LiftOff (Vungle)  |ADX : LiftOff 어댑터 |
 | `ADX-Mintegral`| Mintegral | ADX : Mintegral 어댑터 |
 | `ADX-Pangle` | Pangle (ByteDance) | ADX : Pangle 어댑터 |
 | `ADX-UnityAds` | Unity Ads | ADX : Unity Ads 어댑터
@@ -42,7 +41,6 @@ ADX 미디에이션 라이브러리 및 광고 네트워크 어댑터를 Swift P
 ⬜️️ ADX-AppLovin
 ✅ ADX-Fyber
 ✅ ADX-GoogleAds       
-✅ ADX-LiftOff
 ✅ ADX-Mintegral
 ✅ ADX-Pangle
 ✅ ADX-UnityAds
@@ -50,6 +48,7 @@ ADX 미디에이션 라이브러리 및 광고 네트워크 어댑터를 Swift P
    ```
 
 5. **Add Package** 클릭
+6. Xcode > 프로젝트 타겟 선택 > Build Settings에서 Other Linker Flags 에 -ObjC 플래그를 추가합니다.
 
 ---
 
