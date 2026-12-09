@@ -39,7 +39,7 @@
     NSDictionary *configuration = mediation.customEventParams;
     id placementValue = configuration[@"placement_id"];
     NSString *placementId = [placementValue isKindOfClass:NSString.class] ? placementValue : @"";
-    NSString *unitId = configuration[@"ad_unit_id"];
+    NSString *unitId = configuration[@"adunit_id"];
     if (![unitId isKindOfClass:NSString.class] || !unitId.length) {
         NSError *error = [NSError errorWithDomain:ADXMintegralErrorDomain
                                              code:ADXAdErrorInvalidRequest
