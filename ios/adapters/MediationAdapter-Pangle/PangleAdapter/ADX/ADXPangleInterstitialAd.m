@@ -9,6 +9,8 @@
 #import "ADXPangleInterstitialAd.h"
 #import "ADXPangleAdapter.h"
 
+#import <ADXLibrary/ADXAdLogEvent.h>
+
 @interface ADXPangleInterstitialAd () <PAGLInterstitialAdDelegate>
 @property (assign) BOOL adLoaded;
 @property PAGLInterstitialAd * interstitialAd;
@@ -34,10 +36,9 @@
                                    completionHandler:^(BOOL success, NSError * _Nullable error) {
         __strong typeof(self) strongSelf = weakSelf;
         if (error || success == NO || strongSelf == nil) {
-            ADXDebugLogError(@"%@", error.description);
+            ADXLogEventError(ADXAdNetworkPangle, ADXAdTypeInterstitial, ADXAdEventLoadFailed, error);
             strongSelf.adLoaded = NO;
             if ([strongSelf.delegate respondsToSelector:@selector(didFailToLoadAdWithError:)]) {
-                ADXDebugLogError(@"%@", error.description);
                 NSError * anError = [NSError errorWithDomain:ADXPangleErrorDomain
                                                         code:ADXAdErrorUnknown
                                                  description:[NSString stringWithFormat:@"%@",[error description]]];
@@ -51,12 +52,11 @@
 }
 
 - (void)requestAdWithPlacementId:(NSString *)placementId {
-    ADXLogDebug(@"Placement ID - %@", placementId);
     if (![placementId length]) {
         NSError *error = [NSError errorWithDomain:ADXPangleErrorDomain
                                              code:ADXAdErrorInvalidRequest
                                       description:@"Placement ID cannot be nil."];
-        ADXDebugLogError(@"%@", error.description);
+        ADXLogEventError(ADXAdNetworkPangle, ADXAdTypeInterstitial, ADXAdEventLoadFailed, error);
         self.adLoaded = NO;
         if ([self.delegate respondsToSelector:@selector(didFailToLoadAdWithError:)]) {
             [self.delegate didFailToLoadAdWithError:error];
@@ -67,13 +67,16 @@
     __weak typeof(self) weakSelf = self;
     
     PAGInterstitialRequest * request = [PAGInterstitialRequest request];
+    NSString *requestEvent = [NSString stringWithFormat:@"%@. Placement ID - %@",
+                                                      ADXAdEventLoad, placementId];
+    ADXLogEvent(ADXAdNetworkPangle, ADXAdTypeInterstitial, requestEvent);
     [PAGLInterstitialAd loadAdWithSlotID:placementId
                                  request:request
                        completionHandler:^(PAGLInterstitialAd * _Nullable interstitialAd, NSError * _Nullable error) {
         
         __strong typeof(self) strongSelf = weakSelf;
         if (error || interstitialAd == nil || strongSelf == nil) {
-            ADXDebugLogError(@"load failed for interstitial Ad (%@)", error);
+            ADXLogEventError(ADXAdNetworkPangle, ADXAdTypeInterstitial, ADXAdEventLoadFailed, error);
             strongSelf.adLoaded = NO;
             if ([strongSelf.delegate respondsToSelector:@selector(didFailToLoadAdWithError:)]) {
                 NSError * anError = [NSError errorWithDomain:ADXPangleErrorDomain
@@ -89,7 +92,7 @@
         strongSelf.interstitialAd = interstitialAd;
         strongSelf.interstitialAd.delegate = strongSelf;
         
-        ADXLogDebug(@"didLoadAd");
+        ADXLogEvent(ADXAdNetworkPangle, ADXAdTypeInterstitial, ADXAdEventLoaded);
         if ([strongSelf.delegate respondsToSelector:@selector(didLoadAd)]) {
             [strongSelf.delegate didLoadAd];
         }
@@ -97,18 +100,18 @@
 }
 
 - (void)showAdFromRootViewController:(UIViewController *)rootViewController {
+    ADXLogEvent(ADXAdNetworkPangle, ADXAdTypeInterstitial, ADXAdEventShow);
     if (self.isLoaded == NO
         || self.interstitialAd == nil
         || rootViewController == nil)
     {
-        ADXLogDebug(@"Interstitial ad is not ready to be presented.");
+        ADXLogEventError(ADXAdNetworkPangle, ADXAdTypeInterstitial, ADXAdEventShowFailed, @"Interstitial ad is not ready to be presented.");
         if ([self.delegate respondsToSelector:@selector(didFailToShowAdWithError:)]) {
             NSError * error = [NSError errorWithDomain:ADXPangleErrorDomain code:ADXAdErrorUnknown];
             [self.delegate didFailToShowAdWithError:error];
         }
         return;
     }
-    ADXLogDebug(@"presentFromRootViewController");
     [self.interstitialAd presentFromRootViewController:rootViewController];
 }
 
@@ -123,7 +126,7 @@
 #pragma mark - PAGLInterstitialAdDelegate
 /// This method is called when the ad has been shown
 - (void)adDidShow:(id<PAGAdProtocol>)ad {
-    ADXLogDebug(@"adDidShow");
+    ADXLogEvent(ADXAdNetworkPangle, ADXAdTypeInterstitial, ADXAdEventShown);
     if ([self.delegate respondsToSelector:@selector(willPresentScreen)]) {
         [self.delegate willPresentScreen];
     }
@@ -131,7 +134,7 @@
 
 /// This method is called when the add has been clicked
 - (void)adDidClick:(id<PAGAdProtocol>)ad {
-    ADXLogDebug(@"adDidClick");
+    ADXLogEvent(ADXAdNetworkPangle, ADXAdTypeInterstitial, ADXAdEventClick);
     if ([self.delegate respondsToSelector:@selector(didClickAd)]) {
         [self.delegate didClickAd];
     }
@@ -139,7 +142,7 @@
 
 ///This method is called when the ad has been dismissed.
 - (void)adDidDismiss:(id<PAGAdProtocol>)ad {
-    ADXLogDebug(@"adDidDismiss");
+    ADXLogEvent(ADXAdNetworkPangle, ADXAdTypeInterstitial, ADXAdEventClose);
     [self prepareToLoadNewAd];
     
     if ([self.delegate respondsToSelector:@selector(willDismissScreen)]) {
@@ -153,7 +156,7 @@
 
 ///This method is called when the ad has been show fail
 - (void)adDidShowFail:(id<PAGAdProtocol>)ad error:(NSError *)error {
-    ADXLogDebug(@"adDidShowFail, %@", error);
+    ADXLogEventError(ADXAdNetworkPangle, ADXAdTypeInterstitial, ADXAdEventShowFailed, error);
     [self prepareToLoadNewAd];
     
     if ([self.delegate respondsToSelector:@selector(didFailToShowAdWithError:)]) {

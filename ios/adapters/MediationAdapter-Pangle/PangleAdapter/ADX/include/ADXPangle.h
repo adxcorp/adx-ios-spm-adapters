@@ -2,3 +2,4 @@
 
 #import "../ADXPangleAdapter.h"
 #import "../ADXPangleInterstitialAd.h"
+#import "../ADXPangleRewardedAd.h"

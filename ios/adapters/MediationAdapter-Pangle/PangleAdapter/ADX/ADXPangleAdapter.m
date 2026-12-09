@@ -51,22 +51,21 @@ static NSString *const ADXPangleAppIdKey = @"app_id";
     NSString * appId = [configuration objectForKey:ADXPangleAppIdKey];
     if (![appId length]) {
         NSError * error = [NSError errorWithDomain:ADXPangleErrorDomain
-                                             code:ADXAdErrorSdkNotInitialize
-                                      description:@"AppId is empty"];
+                                              code:ADXAdErrorSdkNotInitialize
+                                       description:@"AppId is empty"];
         completionHandler == nil ? : completionHandler(NO, error);
         return;
     }
     
     PAGConfig * config = [PAGConfig shareConfig];
     config.appID = appId;
-    config.PAConsent = PAGPAConsentTypeNoConsent;
     config.debugLog = NO;
     
     /// PAConsent
     ADXConsentState consentState = [ADXGdprManager sharedInstance].consentState;
     if (consentState == ADXConsentStateConfirm) {
         config.PAConsent = PAGPAConsentTypeConsent;
-    } else if (consentState == ADXConsentStateDenied) {
+    } else if (consentState != ADXConsentStateNotRequired) {
         config.PAConsent = PAGPAConsentTypeNoConsent;
     }
     
