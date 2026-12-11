@@ -12,8 +12,7 @@ ADX 미디에이션 라이브러리 및 광고 네트워크 어댑터를 Swift P
 필요한 어댑터만 선택적으로 설치할 수 있습니다.
 | Product | 광고 네트워크 | 설명 |
 |---------|------------|------|
-| `ADX-AdPie` | AdPie | ADX : AdPie 어댑터
- |
+| `ADX-AdPie` | AdPie | ADX : AdPie 어댑터|
 | `ADX-AppLovin` | AppLovin MAX | ADX : AppLovin 어댑터 |
 | `ADX-Fyber` | Digital Turbine Exchange | ADX : Fyber 어댑터 |
 | `ADX-GoogleAds` | Google Mobile Ads | ADX : Google AdMob / Ad Manager 어댑터 |
@@ -37,14 +36,14 @@ ADX 미디에이션 라이브러리 및 광고 네트워크 어댑터를 Swift P
 4. **Choose Package Products** 화면에서 설치할 product 선택:
 
    ```
-✅ ADX-AdPie           
-⬜️️ ADX-AppLovin
-✅ ADX-Fyber
-✅ ADX-GoogleAds       
-✅ ADX-Mintegral
-✅ ADX-Pangle
-✅ ADX-UnityAds
-✅ GoogleMobileAds-Meta
+   ✅ ADX-AdPie           
+   ⬜️️ ADX-AppLovin   
+   ✅ ADX-Fyber   
+   ✅ ADX-GoogleAds       
+   ✅ ADX-Mintegral   
+   ✅ ADX-Pangle   
+   ✅ ADX-UnityAds   
+   ✅ GoogleMobileAds-Meta   
    ```
 
 5. **Add Package** 클릭
