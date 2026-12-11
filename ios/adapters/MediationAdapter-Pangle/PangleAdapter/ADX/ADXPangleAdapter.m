@@ -63,10 +63,10 @@ static NSString *const ADXPangleAppIdKey = @"app_id";
     
     /// PAConsent
     ADXConsentState consentState = [ADXGdprManager sharedInstance].consentState;
-    if (consentState == ADXConsentStateConfirm) {
-        config.PAConsent = PAGPAConsentTypeConsent;
-    } else if (consentState != ADXConsentStateNotRequired) {
+    if (consentState == ADXConsentStateDenied) {
         config.PAConsent = PAGPAConsentTypeNoConsent;
+    } else {
+        config.PAConsent = PAGPAConsentTypeConsent;
     }
     
     /// debugLog
